@@ -23,17 +23,45 @@ const industries = [
   [Landmark, "Public Sector", "/industry-public.png"],
 ] as const;
 
+type SeasonalEffect = "winter" | "winter-holiday" | "spring" | "summer" | "autumn" | "halloween" | "new-year" | "july-fourth";
+
+function getSeasonalEffect(date: Date): SeasonalEffect {
+  const month = date.getMonth();
+  const day = date.getDate();
+  if (month === 11 && day >= 15) return "winter-holiday";
+  if (month === 0 && day <= 2) return "new-year";
+  if (month === 9 && day >= 20) return "halloween";
+  if (month === 6 && day >= 1 && day <= 5) return "july-fourth";
+  if (month === 11 || month <= 1) return "winter";
+  if (month >= 2 && month <= 4) return "spring";
+  if (month >= 5 && month <= 7) return "summer";
+  return "autumn";
+}
+
+const seasonalParticles = Array.from({ length: 22 }, (_, index) => ({
+  id: index,
+  left: (index * 47 + 9) % 100,
+  delay: (index % 11) * -0.83,
+  duration: 9 + (index % 7) * 1.4,
+  size: 4 + (index % 4) * 2,
+}));
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [inquiry, setInquiry] = useState<"contact" | "project" | null>(null);
   const [activeSection, setActiveSection] = useState("top");
+  const [seasonalEffect, setSeasonalEffect] = useState<SeasonalEffect | null>(null);
   const pendingNavSection = useRef<string | null>(null);
   const selectNavSection = (section: string) => {
     pendingNavSection.current = section;
     setActiveSection(section);
   };
   const currentNavSection = activeSection === "industries" ? "services" : activeSection === "about" ? "work" : activeSection;
+
+  useEffect(() => {
+    setSeasonalEffect(getSeasonalEffect(new Date()));
+  }, []);
 
   useEffect(() => {
     const sectionLinks = [
@@ -99,6 +127,10 @@ export default function Home() {
       <section className="hero-shell">
         <div className="hero-photo" aria-hidden="true" />
         <div className="hero-wash" aria-hidden="true" />
+        {seasonalEffect && <div className={`seasonal-overlay season-${seasonalEffect}`} aria-hidden="true">
+          {seasonalParticles.map((particle) => <span className="seasonal-particle" key={particle.id} style={{ left: `${particle.left}%`, animationDelay: `${particle.delay}s`, animationDuration: `${particle.duration}s`, width: `${particle.size}px`, height: `${particle.size}px` }} />)}
+          {(seasonalEffect === "winter-holiday" || seasonalEffect === "new-year" || seasonalEffect === "halloween" || seasonalEffect === "july-fourth") && seasonalParticles.slice(0, 10).map((particle) => <span className="seasonal-glow" key={`glow-${particle.id}`} style={{ left: `${particle.left}%`, top: `${12 + (particle.id * 29) % 66}%`, animationDelay: `${(particle.id % 5) * -0.7}s` }} />)}
+        </div>}
 
         <header className="container nav">
           <a className="logo-link" href="#top" onClick={() => selectNavSection("top")} aria-label="AvyaNova home">

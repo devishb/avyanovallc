@@ -221,6 +221,88 @@ a {
     );
 }
 
+.seasonal-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.seasonal-particle {
+  position: absolute;
+  top: -12px;
+  display: block;
+  border-radius: 50%;
+  opacity: .7;
+  animation-name: seasonal-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.season-winter .seasonal-particle,
+.season-winter-holiday .seasonal-particle {
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 0 7px rgba(255, 255, 255, .9);
+}
+
+.season-spring .seasonal-particle {
+  border-radius: 90% 0 90% 0;
+  background: rgba(255, 213, 225, .9);
+  box-shadow: 0 0 5px rgba(255, 255, 255, .55);
+}
+
+.season-autumn .seasonal-particle,
+.season-halloween .seasonal-particle {
+  border-radius: 90% 0 90% 0;
+  background: #e98239;
+  opacity: .62;
+}
+
+.season-summer .seasonal-particle {
+  background: rgba(255, 249, 211, .82);
+  box-shadow: 0 0 11px 3px rgba(255, 228, 160, .48);
+  animation-name: seasonal-glint;
+}
+
+.seasonal-glow {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffd987;
+  box-shadow: 0 0 10px 3px rgba(255, 191, 84, .75);
+  animation: seasonal-twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.season-new-year .seasonal-glow,
+.season-july-fourth .seasonal-glow {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  box-shadow: 0 0 14px 5px rgba(255, 217, 135, .8), 0 0 24px 9px rgba(109, 177, 255, .45);
+  animation-duration: 1.4s;
+}
+
+@keyframes seasonal-drift {
+  0% { transform: translate3d(0, -3vh, 0) rotate(0deg); }
+  100% { transform: translate3d(28px, 112vh, 0) rotate(280deg); }
+}
+
+@keyframes seasonal-glint {
+  0%, 100% { opacity: .12; transform: scale(.55); }
+  50% { opacity: .72; transform: scale(1.2); }
+}
+
+@keyframes seasonal-twinkle {
+  from { opacity: .18; transform: scale(.55); }
+  to { opacity: .8; transform: scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-overlay { display: none; }
+}
+
 .hero-content {
   position: relative;
   z-index: 2;
