@@ -1,33 +1,25 @@
-# 05 — Brand Hero Implementation
+# 05 — Brand and Hero Implementation
 
-## Goal
-Implement the approved AvyaNova homepage direction as a responsive Next.js interface rather than a flattened design image.
+## Current direction
+The homepage leads with “Ideas to Impact.” over the original mountain photograph. Copy, metrics, calls to action, and navigation are HTML/CSS so they remain editable and responsive. The service cards sit directly after the hero; industries, technology logos, About, project CTA, and footer follow.
 
 ## Brand system
 - Royal navy: `#082B59`
-- Deep navy: `#031D3D`
-- Nova orange: `#F25A0B`
-- Warm off-white: `#FBFAF7`
-- Headline style: Montserrat-style geometric sans, 700–800 weight, tight tracking.
-- UI/body style: Inter/system sans.
+- Deep navy: `#0B2545` / `#031D3D`
+- Nova orange: `#F25A0B` / `#F36A1D`
+- Soft ice blue: `#EFF7FF` / `#F4F8FC`
+- White surfaces with slate-blue supporting text
 
-## Hero composition
-The mountain photograph is an independent background asset. All navigation, headline, copy, CTAs, metrics and service cards are real HTML/CSS so they remain responsive, accessible and editable.
+## Assets in use
+- `public/avyanova-logo.png` — brand logo used in the site navigation and footer.
+- `public/mountain-original.jpeg` — homepage hero photograph.
+- `public/industry-*.png` — six industry-card photographs.
+- Technology marks are loaded from Devicon SVGs via jsDelivr, except AWS, which uses Devicon’s GitHub-hosted SVG.
 
-## Assets
-- `public/avyanova-logo.png` — current approved raster logo reference.
-- `public/mountain-original.jpeg` — source mountain photo used for this build.
-
-For production, replace the raster logo with a manually refined SVG/vector master and use a licensed/owned high-resolution hero asset.
+Unused mountain experiments were removed from `public/`. Keep the source mountain and industry assets unless their references are intentionally replaced.
 
 ## Responsive behavior
-Desktop keeps the metrics over the mountain and five service cards across the bottom of the hero. Tablet collapses service cards to three columns. Mobile uses a single-column service list and removes nonessential decorative hero elements.
+The fixed header is 64px on desktop and 60px on mobile. Hero copy stays readable against the photograph; decorative copy and metrics can simplify at narrower widths. Service and industry grids collapse as needed while preserving the content order.
 
-## Figma workflow
-1. Run the Next.js app locally.
-2. Create/open an AvyaNova Figma design file.
-3. Capture the live localhost page into Figma to obtain editable layers.
-4. Refine spacing, typography, components and responsive frames in Figma.
-5. Share the specific Figma node URL back to ChatGPT; design context can then be read and implemented back into the codebase.
-
-This creates a code → Figma → refined design → code loop instead of treating a generated image as the final source of truth.
+## Design iteration
+Use the live page as the source of truth for interactions and responsive behavior. If refining in Figma, capture the current page, update the design system and components, then carry approved changes back to code. Avoid treating a flattened screenshot as the production implementation.

@@ -1,18 +1,22 @@
-# 00 — Project Overview
+# AvyaNova Web — Project Overview
 
 ## Product
-AvyaNova Web is the customer-facing platform for AvyaNova LLC.
+AvyaNova Web is the public website for AvyaNova LLC. The current build introduces the consultancy, explains its services and industries, and provides company, careers, location, legal, privacy, and cookie information.
 
-## Goal
-The site must do more than describe the company. It should generate qualified consulting opportunities and eventually manage the customer lifecycle from project intake through delivery.
+## Current visitor journey
+Homepage → services / industries / technology overview → project CTA → contact email or footer.
 
-## Primary journey
-Visitor → Services/Case Studies → Start Project → Submit requirements → Proposal → Client Portal.
+The public site is informational and statically exported. It does not currently accept project submissions through a form, publish case studies, provide accounts, or include a CMS.
 
-## Principles
-1. Simple, credible enterprise presentation.
-2. Clear conversion path.
-3. Mobile-first responsive UI.
-4. SEO-friendly public content.
-5. Spring Boot remains the system of record for business logic.
-6. Build incrementally; every phase remains runnable.
+## Current principles
+1. Present the company and its scope clearly without inventing client results or credentials.
+2. Keep the main conversion path easy to find.
+3. Share one navigation and footer across public pages.
+4. Keep mobile layouts usable and the static export deployable to Cloudflare Pages.
+5. Describe technologies as representative options; select an actual project stack from its requirements.
+6. Add services incrementally and make future capabilities distinguishable from shipped behavior.
+
+## Planned product direction
+The site may grow into a project intake and client delivery platform. Any future backend, identity, AI, or third-party integration must be designed and reviewed before the public website claims that it is available.
+
+See [Architecture](01-ARCHITECTURE.md), [Delivery Process and AI Roadmap](06-PROCESS-AND-AI.md), and [Roadmap](ROADMAP.md).

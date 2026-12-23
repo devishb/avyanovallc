@@ -1,7 +1,9 @@
 "use client";
 
-import { ArrowRight, Bot, Cloud, Code2, Menu, Play, Search, Smartphone, Users, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Bot, Cloud, Code2, Menu, Play, Smartphone, Users, X, HeartPulse, ChartNoAxesColumnIncreasing, Cpu, Zap, ShoppingCart, Landmark } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import SiteFooter from "@/components/SiteFooter";
+import TechnologyStack from "@/components/TechnologyStack";
 
 const services = [
   [Code2, "Custom Software Development", "Tailored solutions for your unique goals."],
@@ -11,9 +13,76 @@ const services = [
   [Users, "IT Consulting", "Strategic guidance to modernize and grow."],
 ] as const;
 
+const industries = [
+  [HeartPulse, "Healthcare", "/industry-healthcare.png"],
+  [ChartNoAxesColumnIncreasing, "Financial Services", "/industry-finance.png"],
+  [Cpu, "Technology", "/industry-technology.png"],
+  [Zap, "Energy & Utilities", "/industry-energy.png"],
+  [ShoppingCart, "Retail & Consumer", "/industry-retail.png"],
+  [Landmark, "Public Sector", "/industry-public.png"],
+] as const;
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("top");
+  const pendingNavSection = useRef<string | null>(null);
+  const selectNavSection = (section: string) => {
+    pendingNavSection.current = section;
+    setActiveSection(section);
+  };
+  const currentNavSection = activeSection === "industries" ? "services" : activeSection === "about" ? "work" : activeSection;
+
+  useEffect(() => {
+    const sectionLinks = [
+      ["top", "top"], ["services", "services"], ["industries", "services"],
+      ["work", "work"], ["about", "work"], ["contact", "contact"],
+    ] as const;
+    let frame = 0;
+    const updateActiveSection = () => {
+      const atPageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+      const pending = pendingNavSection.current;
+      if (pending) {
+        const target = document.getElementById(pending);
+        const reachedTarget = pending === "contact"
+          ? atPageBottom
+          : target !== null && Math.abs(target.getBoundingClientRect().top - 74) <= 24;
+        if (!reachedTarget) {
+          setActiveSection(pending);
+          frame = 0;
+          return;
+        }
+        pendingNavSection.current = null;
+      }
+      let current = atPageBottom ? "contact" : "top";
+      if (!atPageBottom) {
+        const activationLine = window.scrollY + 110;
+        for (const [id, navSection] of sectionLinks) {
+          const element = document.getElementById(id);
+          if (element && element.getBoundingClientRect().top + window.scrollY <= activationLine) current = navSection;
+        }
+      }
+      setActiveSection(current);
+      frame = 0;
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+    const onScrollEnd = () => {
+      pendingNavSection.current = null;
+      updateActiveSection();
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("scrollend", onScrollEnd);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scrollend", onScrollEnd);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <main>
@@ -22,18 +91,17 @@ export default function Home() {
         <div className="hero-wash" aria-hidden="true" />
 
         <header className="container nav">
-          <a className="logo-link" href="#top" aria-label="AvyaNova home">
+          <a className="logo-link" href="#top" onClick={() => selectNavSection("top")} aria-label="AvyaNova home">
             <img src="/avyanova-logo.png" alt="AvyaNova — Ideas to Impact" />
           </a>
           <nav className="desktop-nav" aria-label="Primary navigation">
-            <a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Our Work</a>
-            <a href="#about">About</a><a href="#insights">Insights</a><a href="#contact">Contact</a>
-            <button className="icon-button" aria-label="Search"><Search size={21}/></button>
+            <a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => selectNavSection("services")}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => selectNavSection("work")}>Our Work</a>
+            <a className={currentNavSection === "contact" ? "active" : ""} href="#contact" onClick={() => selectNavSection("contact")}>Contact</a>
             <a className="pill" href="#start">Start a Project <ArrowRight size={17}/></a>
           </nav>
           <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button>
         </header>
-        {menuOpen && <nav className="mobile-panel"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Our Work</a><a href="#about">About</a><a href="#contact">Contact</a><a className="pill" href="#start">Start a Project</a></nav>}
+        {menuOpen && <nav className="mobile-panel open"><a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => selectNavSection("services")}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => selectNavSection("work")}>Our Work</a><a className={currentNavSection === "contact" ? "active" : ""} href="#contact" onClick={() => selectNavSection("contact")}>Contact</a><a className="pill" href="#start">Start a Project</a></nav>}
 
         <div id="top" className="container hero-content">
           <div className="hero-copy">
@@ -56,24 +124,26 @@ export default function Home() {
           </div>
         </div>
 
-        <div id="services" className="container service-row">
+      </section>
+
+      <section id="services" className="service-section"><div className="container service-row">
           {services.map(([Icon, title, description]) => <a className="service-card" href="#start" key={title}>
             <Icon className="service-icon" size={38}/><div><h3>{title}</h3><p>{description}</p></div><ArrowRight className="card-arrow" size={18}/>
           </a>)}
-        </div>
-      </section>
+      </div></section>
 
       <section className="values"><div className="container value-line"><span>People</span><i/> <span>Technology</span><i/> <span>Purpose</span><i/> <span>Progress</span><em>From bold ideas to real impact</em></div></section>
 
-      <section id="industries" className="content-section container"><p className="eyebrow">What we solve</p><div className="split"><h2>Engineering that turns business ambition into dependable software.</h2><p>From modern web platforms and cloud modernization to AI-enabled workflows, AvyaNova combines product thinking with disciplined engineering. The public site stays focused on outcomes; the client portal and Spring Boot API will handle project intake, proposals, delivery, and collaboration.</p></div></section>
+      <section id="industries" className="industries-section"><div className="container industries-layout"><div className="industries-intro"><p className="eyebrow">Industries we serve</p><h2>Solving Real Challenges Across Industries</h2><p>We bring deep domain knowledge and technology expertise to help organizations in every industry innovate, transform, and achieve measurable results.</p><a className="pill" href="#work">Explore Industries <ArrowRight size={17}/></a></div><div className="industry-grid">{industries.map(([Icon, name, photo]) => <a className="industry-card" href="#start" key={name}><img src={photo} alt=""/><span className="industry-icon"><Icon size={20}/></span><span className="industry-name">{name}</span><ArrowRight className="industry-arrow" size={15}/></a>)}</div></div></section>
 
-      <section id="work" className="content-section soft"><div className="container"><p className="eyebrow">How we work</p><div className="process"><article><b>01</b><h3>Discover</h3><p>Align on goals, users, constraints, scope and measurable outcomes.</p></article><article><b>02</b><h3>Design & Build</h3><p>Move from architecture to working software in transparent increments.</p></article><article><b>03</b><h3>Launch & Scale</h3><p>Deploy, observe, secure and improve the product as adoption grows.</p></article></div></div></section>
+      {/* Future section swap: HowWeWork remains in components/HowWeWork.tsx for when this section is ready to return. */}
+      <TechnologyStack />
 
       <section id="about" className="content-section container"><p className="eyebrow">AvyaNova</p><div className="split"><h2>A focused technology partner for meaningful digital work.</h2><p>Our visual identity pairs royal navy with nova orange: stability and engineering discipline balanced with energy, movement and new ideas. The mountain and star reinforce progress, ambition and the Nova identity.</p></div></section>
 
-      <section id="start" className="container cta"><div><p className="eyebrow light">Have a project in mind?</p><h2>Let’s turn the idea into impact.</h2><p>Share the problem, timeline and goals. The next application phase adds the structured project intake and proposal workflow backed by Spring Boot.</p></div><a className="pill inverse" href="mailto:hello@avyanova.com">Start a Project <ArrowRight size={18}/></a></section>
+      <section id="start" className="cta-band"><div className="container cta-inner"><div><p className="eyebrow light">Have a project in mind?</p><h2>Let’s turn the idea into impact.</h2></div><a className="pill inverse" href="#contact">Contact <ArrowRight size={18}/></a></div></section>
 
-      <footer id="contact" className="footer container"><img src="/avyanova-logo.png" alt="AvyaNova"/><div><strong>Ideas to Impact.</strong><span>Software Engineering · Cloud · AI · IT Consulting</span></div><small>© 2026 AvyaNova LLC</small></footer>
+      <SiteFooter />
 
       {storyOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="AvyaNova story"><button onClick={() => setStoryOpen(false)} aria-label="Close"><X/></button><div><p className="eyebrow">Our story</p><h2>From bold ideas to real impact.</h2><p>This preview reserves the story experience for a future brand video. The production page can embed a hosted video without changing the hero layout.</p></div></div>}
     </main>
