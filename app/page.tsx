@@ -4,6 +4,7 @@ import { ArrowRight, Bot, Cloud, Code2, Menu, Play, Smartphone, Users, X, HeartP
 import { useEffect, useRef, useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import TechnologyStack from "@/components/TechnologyStack";
+import InquiryDialog from "@/components/InquiryDialog";
 
 const services = [
   [Code2, "Custom Software Development", "Tailored solutions for your unique goals."],
@@ -25,6 +26,7 @@ const industries = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [inquiry, setInquiry] = useState<"contact" | "project" | null>(null);
   const [activeSection, setActiveSection] = useState("top");
   const pendingNavSection = useRef<string | null>(null);
   const selectNavSection = (section: string) => {
@@ -84,6 +86,14 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    const requestedInquiry = new URLSearchParams(window.location.search).get("inquiry");
+    if (requestedInquiry === "contact" || requestedInquiry === "project") {
+      setInquiry(requestedInquiry);
+      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+  }, []);
+
   return (
     <main>
       <section className="hero-shell">
@@ -92,16 +102,16 @@ export default function Home() {
 
         <header className="container nav">
           <a className="logo-link" href="#top" onClick={() => selectNavSection("top")} aria-label="AvyaNova home">
-            <img src="/avyanova-logo.png" alt="AvyaNova — Ideas to Impact" />
+            <img src="/logo.webp" alt="AvyaNova — Ideas to Impact" />
           </a>
           <nav className="desktop-nav" aria-label="Primary navigation">
             <a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => selectNavSection("services")}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => selectNavSection("work")}>Our Work</a>
             <a className={currentNavSection === "contact" ? "active" : ""} href="#contact" onClick={() => selectNavSection("contact")}>Contact</a>
-            <a className="pill" href="#start">Start a Project <ArrowRight size={17}/></a>
+            <button className="pill" onClick={() => setInquiry("project")}>Start a Project <ArrowRight size={17}/></button>
           </nav>
           <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button>
         </header>
-        {menuOpen && <nav className="mobile-panel open"><a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => selectNavSection("services")}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => selectNavSection("work")}>Our Work</a><a className={currentNavSection === "contact" ? "active" : ""} href="#contact" onClick={() => selectNavSection("contact")}>Contact</a><a className="pill" href="#start">Start a Project</a></nav>}
+        {menuOpen && <nav className="mobile-panel open"><a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => setMenuOpen(false)}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => setMenuOpen(false)}>Our Work</a><a className={currentNavSection === "contact" ? "active" : ""} href="#contact" onClick={() => { setMenuOpen(false); selectNavSection("contact"); }}>Contact</a><button className="pill" onClick={() => { setMenuOpen(false); setInquiry("project"); }}>Start a Project</button></nav>}
 
         <div id="top" className="container hero-content">
           <div className="hero-copy">
@@ -109,7 +119,7 @@ export default function Home() {
             <h1><span>Ideas to</span><strong>Impact.</strong></h1>
             <p className="hero-lead">AvyaNova partners with forward-thinking organizations to design, build, and scale digital solutions that create real business impact.</p>
             <div className="hero-actions">
-              <a className="pill large" href="#start">Start a Project <ArrowRight size={18}/></a>
+              <button className="pill large" onClick={() => setInquiry("project")}>Start a Project <ArrowRight size={18}/></button>
               <button className="story-button" onClick={() => setStoryOpen(true)}><span className="play"><Play size={18} fill="currentColor"/></span> Watch Our Story</button>
             </div>
           </div>
@@ -127,25 +137,26 @@ export default function Home() {
       </section>
 
       <section id="services" className="service-section"><div className="container service-row">
-          {services.map(([Icon, title, description]) => <a className="service-card" href="#start" key={title}>
+          {services.map(([Icon, title, description]) => <a className="service-card" href="/?inquiry=project" key={title}>
             <Icon className="service-icon" size={38}/><div><h3>{title}</h3><p>{description}</p></div><ArrowRight className="card-arrow" size={18}/>
           </a>)}
       </div></section>
 
       <section className="values"><div className="container value-line"><span>People</span><i/> <span>Technology</span><i/> <span>Purpose</span><i/> <span>Progress</span><em>From bold ideas to real impact</em></div></section>
 
-      <section id="industries" className="industries-section"><div className="container industries-layout"><div className="industries-intro"><p className="eyebrow">Industries we serve</p><h2>Solving Real Challenges Across Industries</h2><p>We bring deep domain knowledge and technology expertise to help organizations in every industry innovate, transform, and achieve measurable results.</p><a className="pill" href="#work">Explore Industries <ArrowRight size={17}/></a></div><div className="industry-grid">{industries.map(([Icon, name, photo]) => <a className="industry-card" href="#start" key={name}><img src={photo} alt=""/><span className="industry-icon"><Icon size={20}/></span><span className="industry-name">{name}</span><ArrowRight className="industry-arrow" size={15}/></a>)}</div></div></section>
+      <section id="industries" className="industries-section"><div className="container industries-layout"><div className="industries-intro"><p className="eyebrow">Industries we serve</p><h2>Solving Real Challenges Across Industries</h2><p>We bring deep domain knowledge and technology expertise to help organizations in every industry innovate, transform, and achieve measurable results.</p><a className="pill" href="#work">Explore Industries <ArrowRight size={17}/></a></div><div className="industry-grid">{industries.map(([Icon, name, photo]) => <a className="industry-card" href="/?inquiry=project" key={name}><img src={photo} alt=""/><span className="industry-icon"><Icon size={20}/></span><span className="industry-name">{name}</span><ArrowRight className="industry-arrow" size={15}/></a>)}</div></div></section>
 
       {/* Future section swap: HowWeWork remains in components/HowWeWork.tsx for when this section is ready to return. */}
       <TechnologyStack />
 
       <section id="about" className="content-section container"><p className="eyebrow">AvyaNova</p><div className="split"><h2>A focused technology partner for meaningful digital work.</h2><p>Our visual identity pairs royal navy with nova orange: stability and engineering discipline balanced with energy, movement and new ideas. The mountain and star reinforce progress, ambition and the Nova identity.</p></div></section>
 
-      <section id="start" className="cta-band"><div className="container cta-inner"><div><p className="eyebrow light">Have a project in mind?</p><h2>Let’s turn the idea into impact.</h2></div><a className="pill inverse" href="#contact">Contact <ArrowRight size={18}/></a></div></section>
+      <section id="start" className="cta-band"><div className="container cta-inner"><div><p className="eyebrow light">Have a project in mind?</p><h2>Let’s turn the idea into impact.</h2></div><button className="pill inverse" onClick={() => setInquiry("contact")}>Contact <ArrowRight size={18}/></button></div></section>
 
       <SiteFooter />
 
       {storyOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="AvyaNova story"><button onClick={() => setStoryOpen(false)} aria-label="Close"><X/></button><div><p className="eyebrow">Our story</p><h2>From bold ideas to real impact.</h2><p>This preview reserves the story experience for a future brand video. The production page can embed a hosted video without changing the hero layout.</p></div></div>}
+      <InquiryDialog open={inquiry !== null} kind={inquiry ?? "contact"} onClose={() => setInquiry(null)} />
     </main>
   );
 }

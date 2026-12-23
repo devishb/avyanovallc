@@ -4,10 +4,11 @@
 
 ```text
 Browser → Next.js 16 / React 19 / TypeScript → static export (`out/`)
-                                          ↘ public SVG/image assets
+        → POST /api/inquiries → Cloudflare Pages Function → D1
+                                ↘ validates and stores inquiry
 ```
 
-The site uses Tailwind CSS v4 and lucide-react. `next.config.mjs` enables `output: "export"` and unoptimized images. Public pages must remain compatible with static hosting on Cloudflare Pages. There are no server routes, database bindings, or server-side credentials in the current website.
+The site uses Tailwind CSS v4 and lucide-react. `next.config.mjs` enables `output: "export"` and unoptimized images. Public pages remain statically exported; the root `functions/` directory provides the Cloudflare Pages Function at `/api/inquiries`. The Function validates form input and inserts it using the `DB` D1 binding. The static browser code contains no database credentials.
 
 Technology logos are requested from Devicon through jsDelivr (the AWS logo uses the Devicon GitHub source). Those are public image requests; they are not an application API. Company and policy pages are static route components sharing `InfoPage` and `SiteFooter`.
 
@@ -23,7 +24,7 @@ Spring Boot / Java service (planned)
 PostgreSQL (planned)
 ```
 
-The Spring Boot API and database are roadmap targets, not dependencies of the public website today. If introduced, the API should own business rules, authorization, project intake, proposals, client records, and audit events. The browser must never receive provider secrets, database credentials, or privileged service tokens. A static frontend may contain a public API base URL at build time; that value must not be treated as a secret.
+The existing D1 database is limited to public inquiry intake. It is not a client portal, contract store, or project management system. The Spring Boot API and PostgreSQL remain possible future targets for authenticated client workflows. Any such API should own authorization, proposals, client records, contracts, and audit events. The browser must never receive provider secrets, database credentials, or privileged service tokens.
 
 Start with a modular monolith. Add object storage, email delivery, identity, payment, cache, or messaging integrations only when an approved workflow needs them.
 
