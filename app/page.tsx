@@ -118,7 +118,8 @@ export default function Home() {
   useEffect(() => {
     const requestedInquiry = new URLSearchParams(window.location.search).get("inquiry");
     if (requestedInquiry === "contact" || requestedInquiry === "project") {
-      setInquiry(requestedInquiry);
+      setInquiryKind(requestedInquiry);
+      setInquiryOpen(true);
       window.history.replaceState(null, "", window.location.pathname + window.location.hash);
     }
   }, []);
