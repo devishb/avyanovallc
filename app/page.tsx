@@ -49,7 +49,8 @@ const seasonalParticles = Array.from({ length: 22 }, (_, index) => ({
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
-  const [inquiry, setInquiry] = useState<"contact" | "project" | null>(null);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [inquiryKind, setInquiryKind] = useState<"contact" | "project">("project");
   const [activeSection, setActiveSection] = useState("top");
   const [seasonalEffect, setSeasonalEffect] = useState<SeasonalEffect | null>(null);
   const pendingNavSection = useRef<string | null>(null);
@@ -139,11 +140,11 @@ export default function Home() {
           <nav className="desktop-nav" aria-label="Primary navigation">
             <a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => selectNavSection("services")}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => selectNavSection("work")}>Our Work</a>
             <a className={currentNavSection === "contact" ? "active" : ""} href="#contact" onClick={() => selectNavSection("contact")}>Contact</a>
-            <button className="pill" onClick={() => setInquiry("project")}>Start a Project <ArrowRight size={17}/></button>
+            <button className="pill" onClick={() => { setInquiryKind("project"); setInquiryOpen(true); }}>Start a Project <ArrowRight size={17}/></button>
           </nav>
           <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button>
         </header>
-        {menuOpen && <nav className="mobile-panel open"><a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => setMenuOpen(false)}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => setMenuOpen(false)}>Our Work</a><a className={currentNavSection === "contact" ? "active" : ""} href="#contact" onClick={() => { setMenuOpen(false); selectNavSection("contact"); }}>Contact</a><button className="pill" onClick={() => { setMenuOpen(false); setInquiry("project"); }}>Start a Project</button></nav>}
+        {menuOpen && <nav className="mobile-panel open"><a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => selectNavSection("services")}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => selectNavSection("work")}>Our Work</a><a className={currentNavSection === "contact" ? "active" : ""} href="#contact" onClick={() => selectNavSection("contact")}>Contact</a><button className="pill" onClick={() => { setMenuOpen(false); setInquiryKind("project"); setInquiryOpen(true); }}>Start a Project</button></nav>}
 
         <div id="top" className="container hero-content">
           <div className="hero-copy">
@@ -151,7 +152,7 @@ export default function Home() {
             <h1><span>Ideas to</span><strong>Impact.</strong></h1>
             <p className="hero-lead">AvyaNova partners with forward-thinking organizations to design, build, and scale digital solutions that create real business impact.</p>
             <div className="hero-actions">
-              <button className="pill large" onClick={() => setInquiry("project")}>Start a Project <ArrowRight size={18}/></button>
+              <button className="pill large" onClick={() => { setInquiryKind("project"); setInquiryOpen(true); }}>Start a Project <ArrowRight size={18}/></button>
               <button className="story-button" onClick={() => setStoryOpen(true)}><span className="play"><Play size={18} fill="currentColor"/></span> Watch Our Story</button>
             </div>
           </div>
@@ -183,12 +184,12 @@ export default function Home() {
 
       <section id="about" className="content-section container"><p className="eyebrow">AvyaNova</p><div className="split"><h2>A focused technology partner for meaningful digital work.</h2><p>Our visual identity pairs royal navy with nova orange: stability and engineering discipline balanced with energy, movement and new ideas. The mountain and star reinforce progress, ambition and the Nova identity.</p></div></section>
 
-      <section id="start" className="cta-band"><div className="container cta-inner"><div><p className="eyebrow light">Have a project in mind?</p><h2>Let’s turn the idea into impact.</h2></div><button className="pill inverse" onClick={() => setInquiry("contact")}>Contact <ArrowRight size={18}/></button></div></section>
+      <section id="start" className="cta-band"><div className="container cta-inner"><div><p className="eyebrow light">Have a project in mind?</p><h2>Let’s turn the idea into impact.</h2></div><button className="pill inverse" onClick={() => { setInquiryKind("contact"); setInquiryOpen(true); }}>Contact <ArrowRight size={18}/></button></div></section>
 
       <SiteFooter />
 
       {storyOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="AvyaNova story"><button onClick={() => setStoryOpen(false)} aria-label="Close"><X/></button><div><p className="eyebrow">Our story</p><h2>From bold ideas to real impact.</h2><p>This preview reserves the story experience for a future brand video. The production page can embed a hosted video without changing the hero layout.</p></div></div>}
-      <InquiryDialog open={inquiry !== null} kind={inquiry ?? "contact"} onClose={() => setInquiry(null)} />
+      <InquiryDialog open={inquiryOpen} kind={inquiryKind} onClose={() => setInquiryOpen(false)} />
     </main>
   );
 }
