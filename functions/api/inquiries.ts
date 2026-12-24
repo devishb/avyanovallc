@@ -50,10 +50,10 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
         headers: { Authorization: `Bearer ${env.CF_EMAIL_API_TOKEN}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           to: "hello@avyanova.com",
-          from: env.INQUIRY_FROM_EMAIL,
+          from: env.INQUIRY_FROM_EMAIL.trim(),
           subject: `${kind === "project" ? "Project inquiry" : "Contact inquiry"}: ${topic}`,
           text: `A new website inquiry was submitted.\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || "Not provided"}\nTopic: ${topic}\n\nMessage:\n${details}`,
-          headers: { "Reply-To": email },
+          reply_to: email,
         }),
       });
       notificationSent = emailResponse.ok;
