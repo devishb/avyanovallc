@@ -4,10 +4,11 @@
 
 ```text
 Browser → Next.js 16 / React 19 / TypeScript → static export (`out/`)
-                                          ↘ public SVG/image assets
+        → POST /api/inquiries → Cloudflare Pages Function → D1
+                                                       ↘ Cloudflare Email Service → hello@avyanova.com
 ```
 
-The site uses Tailwind CSS v4 and lucide-react. `next.config.mjs` enables `output: "export"` and unoptimized images. Public pages must remain compatible with static hosting on Cloudflare Pages. There are no server routes, database bindings, or server-side credentials in the current website.
+The site uses Tailwind CSS v4 and lucide-react. `next.config.mjs` enables `output: "export"` and unoptimized images. The inquiry form posts to a Cloudflare Pages Function. That function stores submissions in D1 and can notify `hello@avyanova.com` through Cloudflare Email Service. The email API token stays in a Cloudflare server-side secret and is never sent to the browser.
 
 Technology logos are requested from Devicon through jsDelivr (the AWS logo uses the Devicon GitHub source). Those are public image requests; they are not an application API. Company and policy pages are static route components sharing `InfoPage` and `SiteFooter`.
 
