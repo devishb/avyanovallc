@@ -11,8 +11,9 @@ The homepage leads with “Ideas to Impact.” over the original mountain photog
 - White surfaces with slate-blue supporting text
 
 ## Assets in use
-- `public/avyanova-logo.png` — brand logo used in the site navigation and footer.
-- `public/mountain-original.jpeg` — homepage hero photograph.
+- `public/logo.webp` — optimized brand logo used in the site navigation and footer.
+- `public/favicon.ico` and `public/favicon.png` — square AvyaNova brand mark used by browser tabs and bookmarks.
+- `public/mountain.webp` — optimized homepage hero photograph.
 - `public/industry-*.png` — six industry-card photographs.
 - Technology marks are loaded from Devicon SVGs via jsDelivr, except AWS, which uses Devicon’s GitHub-hosted SVG.
 

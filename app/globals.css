@@ -87,6 +87,19 @@ a {
   font-weight: 600;
 }
 
+.nav-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #061c38;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-link-button:hover,
+.nav-link-button.active { color: var(--orange); }
+
 .desktop-nav > a:hover,
 .desktop-nav > a.active {
   color: var(--orange) !important;
@@ -183,9 +196,9 @@ a {
 .hero-photo {
   position: absolute;
   inset: 0;
-  background-image: url('/mountain-original.jpeg');
+  background-image: url('/mountain.webp');
   background-size: cover;
-  background-position: 58% 29%;
+  background-position: 50% 37%;
   filter: saturate(1.04) contrast(1.02);
   transform: scale(1.03);
 }
@@ -1100,7 +1113,7 @@ a {
     padding-top: 60px;
   }
   .hero-photo {
-    background-position: 62% 29%;
+    background-position: 50% 37%;
   }
   .hero-wash {
     background: linear-gradient(

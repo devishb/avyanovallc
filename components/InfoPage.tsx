@@ -13,12 +13,12 @@ export default function InfoPage({ eyebrow, title, intro, children }: InfoPagePr
   return (
     <main className="info-page">
       <header className="nav info-nav">
-        <a className="logo-link" href="/" aria-label="AvyaNova home"><img src="/avyanova-logo.png" alt="AvyaNova — Ideas to Impact" /></a>
+        <a className="logo-link" href="/" aria-label="AvyaNova home"><img src="/logo.webp" alt="AvyaNova — Ideas to Impact" /></a>
         <nav className="desktop-nav" aria-label="Primary navigation">
           <a href="/#services">Services</a><a href="/#work">Our Work</a><a href="/#contact">Contact</a>
-          <a className="pill" href="/#start">Start a Project <ArrowRight size={17} /></a>
+          <a className="pill" href="/?inquiry=project">Start a Project <ArrowRight size={17} /></a>
         </nav>
-        <details className="info-mobile-menu"><summary aria-label="Open navigation"><Menu size={22} /></summary><nav aria-label="Mobile navigation"><a href="/#services">Services</a><a href="/#work">Our Work</a><a href="/#contact">Contact</a><a className="pill" href="/#start">Start a Project</a></nav></details>
+        <details className="info-mobile-menu"><summary aria-label="Open navigation"><Menu size={22} /></summary><nav aria-label="Mobile navigation"><a href="/#services">Services</a><a href="/#work">Our Work</a><a href="/#contact">Contact</a><a className="pill" href="/?inquiry=project">Start a Project</a></nav></details>
       </header>
       <div className="info-hero">
         <div className="info-container">

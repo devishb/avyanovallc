@@ -4,9 +4,9 @@
 AvyaNova Web is the public website for AvyaNova LLC. The current build introduces the consultancy, explains its services and industries, and provides company, careers, location, legal, privacy, and cookie information.
 
 ## Current visitor journey
-Homepage → services / industries / technology overview → project CTA → contact email or footer.
+Homepage → services / industries / technology overview → Contact or Start a Project dialog → Cloudflare Pages Function → D1 inquiry record.
 
-The public site is informational and statically exported. It does not currently accept project submissions through a form, publish case studies, provide accounts, or include a CMS.
+The public site is statically exported. Contact and Start a Project open an inquiry form; a Pages Function validates submissions and stores them in Cloudflare D1. The site does not provide client accounts, contract signing, or a CMS.
 
 ## Current principles
 1. Present the company and its scope clearly without inventing client results or credentials.

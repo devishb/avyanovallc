@@ -115,6 +115,14 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    const requestedInquiry = new URLSearchParams(window.location.search).get("inquiry");
+    if (requestedInquiry === "contact" || requestedInquiry === "project") {
+      setInquiry(requestedInquiry);
+      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+  }, []);
+
   return (
     <main>
       <section className="hero-shell">
@@ -127,7 +135,7 @@ export default function Home() {
 
         <header className="container nav">
           <a className="logo-link" href="#top" onClick={() => selectNavSection("top")} aria-label="AvyaNova home">
-            <img src="/avyanova-logo.png" alt="AvyaNova — Ideas to Impact" />
+            <img src="/logo.webp" alt="AvyaNova — Ideas to Impact" />
           </a>
           <nav className="desktop-nav" aria-label="Primary navigation">
             <a className={currentNavSection === "services" ? "active" : ""} href="#services" onClick={() => selectNavSection("services")}>Services</a><a className={currentNavSection === "work" ? "active" : ""} href="#work" onClick={() => selectNavSection("work")}>Our Work</a>
@@ -162,14 +170,14 @@ export default function Home() {
       </section>
 
       <section id="services" className="service-section"><div className="container service-row">
-          {services.map(([Icon, title, description]) => <a className="service-card" href="#start" key={title}>
+          {services.map(([Icon, title, description]) => <a className="service-card" href="/?inquiry=project" key={title}>
             <Icon className="service-icon" size={38}/><div><h3>{title}</h3><p>{description}</p></div><ArrowRight className="card-arrow" size={18}/>
           </a>)}
       </div></section>
 
       <section className="values"><div className="container value-line"><span>People</span><i/> <span>Technology</span><i/> <span>Purpose</span><i/> <span>Progress</span><em>From bold ideas to real impact</em></div></section>
 
-      <section id="industries" className="industries-section"><div className="container industries-layout"><div className="industries-intro"><p className="eyebrow">Industries we serve</p><h2>Solving Real Challenges Across Industries</h2><p>We bring deep domain knowledge and technology expertise to help organizations in every industry innovate, transform, and achieve measurable results.</p><a className="pill" href="#work">Explore Industries <ArrowRight size={17}/></a></div><div className="industry-grid">{industries.map(([Icon, name, photo]) => <a className="industry-card" href="#start" key={name}><img src={photo} alt=""/><span className="industry-icon"><Icon size={20}/></span><span className="industry-name">{name}</span><ArrowRight className="industry-arrow" size={15}/></a>)}</div></div></section>
+      <section id="industries" className="industries-section"><div className="container industries-layout"><div className="industries-intro"><p className="eyebrow">Industries we serve</p><h2>Solving Real Challenges Across Industries</h2><p>We bring deep domain knowledge and technology expertise to help organizations in every industry innovate, transform, and achieve measurable results.</p><a className="pill" href="#work">Explore Industries <ArrowRight size={17}/></a></div><div className="industry-grid">{industries.map(([Icon, name, photo]) => <a className="industry-card" href="/?inquiry=project" key={name}><img src={photo} alt=""/><span className="industry-icon"><Icon size={20}/></span><span className="industry-name">{name}</span><ArrowRight className="industry-arrow" size={15}/></a>)}</div></div></section>
 
       {/* Future section swap: HowWeWork remains in components/HowWeWork.tsx for when this section is ready to return. */}
       <TechnologyStack />
