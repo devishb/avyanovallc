@@ -57,10 +57,25 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
         }),
       });
       notificationSent = emailResponse.ok;
-      if (!notificationSent) console.warn("Inquiry saved; email notification was rejected by the provider.");
-    } catch {
-      console.warn("Inquiry saved; email notification could not be sent.");
+      if (!notificationSent) {
+        const providerResponse = (await emailResponse.text()).slice(0, 2000);
+        console.warn("Cloudflare Email Sending rejected inquiry notification.", {
+          status: emailResponse.status,
+          response: providerResponse,
+        });
+      }
+    } catch (error) {
+      console.warn("Cloudflare Email Sending request failed.", {
+        error: error instanceof Error ? error.message : "Unknown fetch error",
+      });
     }
+  } else {
+    const missing = [
+      !env.CF_ACCOUNT_ID && "CF_ACCOUNT_ID",
+      !env.CF_EMAIL_API_TOKEN && "CF_EMAIL_API_TOKEN",
+      !env.INQUIRY_FROM_EMAIL && "INQUIRY_FROM_EMAIL",
+    ].filter(Boolean);
+    console.warn("Inquiry saved without attempting email notification; configuration is missing.", missing);
   }
 
   return response({ ok: true, notificationSent }, 201);
